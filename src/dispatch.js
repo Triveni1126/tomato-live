@@ -12,11 +12,12 @@ const QUEUE = 'queue:dispatch';
 // The sweeper only queries Postgres while there may be work. An idle app then
 // lets a serverless database (such as Neon's free plan) go to sleep.
 let awake = true;
-export const enqueue = (orderId) => {
+export const enqueue = async (orderId) => {
   awake = true;
-  return redis.lpush(QUEUE, orderId);
+  const result = await redis.lpush(QUEUE, orderId);
+  console.log('DISPATCH QUEUED:', orderId, 'Queue length:', result);
+  return result;
 };
-
 // Bonus: batching. Put a rider who is already collecting a nearby-drop order from
 // the same restaurant first, if that costs at most 1 km over the nearest rider.
 async function preferBatch(db, order, riders) {
