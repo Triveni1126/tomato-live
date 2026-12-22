@@ -114,6 +114,10 @@ export async function sweep() {
     `SELECT id FROM orders o WHERE status = 'READY' AND rider_id IS NULL
        AND NOT EXISTS (SELECT 1 FROM offers f WHERE f.order_id = o.id AND f.status = 'PENDING')
      ORDER BY created_at LIMIT 500`);
+     console.log('DISPATCH SWEEP:', {
+       readyOrders: rows.length,
+       queueLength: await redis.llen(QUEUE)
+     });
   if (rows.length && (await redis.llen(QUEUE)) === 0) {
     await redis.lpush(QUEUE, ...rows.map((r) => r.id));
   }
@@ -159,6 +163,7 @@ export function startWorker({ concurrency = 4 } = {}) {
           const { rows } = await pool.query(
             `SELECT * FROM orders WHERE rider_id IS NOT NULL AND status IN ('READY','PICKED_UP')`);
           await restoreCache(rows);
+
         }
       }
     } catch (err) {
