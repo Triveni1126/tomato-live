@@ -120,14 +120,14 @@ export async function sweep() {
   const open = await pool.query(`SELECT 1 FROM offers WHERE status = 'PENDING' LIMIT 1`);
   return rows.length > 0 || open.rowCount > 0; // is there still work to watch?
 }
-
 export function startWorker({ concurrency = 4 } = {}) {
   let running = true;
-  const connections = [];
+
+  console.log('DISPATCH WORKER STARTED. Concurrency:', concurrency);
 
   async function consume(connection) {
     while (running) {
-      try {
+          try {
         const job = await connection.brpop(QUEUE, 1); // waits up to 1 second
         if (job) {
           awake = true;
@@ -139,6 +139,7 @@ export function startWorker({ concurrency = 4 } = {}) {
       }
     }
   }
+  const connections = [];
   const loops = Array.from({ length: concurrency }, () => {
     connections.push(newRedis());
     return consume(connections.at(-1));
