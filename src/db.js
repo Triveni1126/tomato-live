@@ -86,5 +86,19 @@ CREATE TABLE IF NOT EXISTS webhook_events (
 `;
 
 export async function migrate() {
-  await pool.query(schema);
+  const result = await pool.query(`
+    SELECT
+      to_regclass('public.users') AS users,
+      to_regclass('public.orders') AS orders,
+      to_regclass('public.idempotency_keys') AS idempotency_keys,
+      to_regclass('public.order_events') AS order_events,
+      to_regclass('public.offers') AS offers,
+      to_regclass('public.webhook_events') AS webhook_events
+  `);
+
+  if (Object.values(result.rows[0]).some((table) => table === null)) {
+    throw new Error('Required database tables are missing');
+  }
+
+  console.log('Database schema verified');
 }
