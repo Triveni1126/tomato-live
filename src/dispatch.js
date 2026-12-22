@@ -47,6 +47,7 @@ export async function dispatchOrder(orderId) {
     const skip = new Set(tried.rows.map((r) => r.rider_id));
 
     let riders = await nearbyRiders({ lat: order.pickup_lat, lng: order.pickup_lng });
+    console.log('DISPATCH RIDERS FOUND:', riders.length, riders.map(r => r.id));
     riders = await preferBatch(db, order, riders.filter((r) => !skip.has(r.id)));
 
     for (const { id } of riders) {
