@@ -1,0 +1,223 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomato Live | Fresh Food Delivered</title>
+<style>
+:root{--red:#e63946;--dark:#242424;--cream:#fff8f0;--muted:#777}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:var(--dark);background:#fff}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 15px #0000000c}
+.logo{font-size:25px;font-weight:800;color:var(--red)}
+nav{display:flex;gap:30px}
+nav a{color:#333;text-decoration:none;font-weight:600;font-size:14px}
+nav a:hover{color:var(--red)}
+.cart{background:var(--red);color:white;padding:12px 20px;border:0;border-radius:25px;font-weight:bold;cursor:pointer}
+.hero{background:var(--cream);padding:75px 8%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;min-height:440px}
+.tag{color:var(--red);font-weight:bold;letter-spacing:2px;font-size:13px}
+.hero h1{font-size:clamp(40px,5vw,65px);line-height:1.1;margin:18px 0}
+.hero h1 span{color:var(--red)}
+.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:460px}
+.primary{display:inline-block;margin-top:25px;background:var(--red);color:white;text-decoration:none;padding:15px 27px;border-radius:9px;font-weight:bold}
+.hero img{width:100%;height:330px;object-fit:cover;border-radius:25px;box-shadow:0 18px 45px #0002}
+.features{display:flex;gap:30px;margin-top:28px;font-size:13px;font-weight:bold}
+.features span{color:#555}
+section{padding:65px 8%}
+.section-head{text-align:center;margin-bottom:32px}
+.section-head small{color:var(--red);font-weight:bold;letter-spacing:2px}
+.section-head h2{font-size:34px;margin:10px 0}
+.section-head p{color:var(--muted)}
+.search{display:block;width:min(480px,100%);margin:0 auto 30px;padding:14px 18px;border:1px solid #eee;border-radius:10px;font-size:15px;outline-color:var(--red)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.food-card{border:1px solid #eee;border-radius:17px;overflow:hidden;background:white;transition:.25s}
+.food-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #00000012}
+.food-card img{width:100%;height:190px;object-fit:cover}
+.food-info{padding:18px}
+.food-info h3{font-size:19px;margin-bottom:8px}
+.food-info p{font-size:13px;color:var(--muted);min-height:34px}
+.food-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
+.price{font-size:20px;font-weight:800;color:var(--red)}
+.add{background:#fff0f0;color:var(--red);border:0;border-radius:8px;padding:10px 15px;font-weight:bold;cursor:pointer}
+.add:hover{background:var(--red);color:white}
+.cart-panel{display:none;background:var(--cream);padding:25px;border-radius:15px;margin:25px auto 0;max-width:650px}
+.cart-panel h3{margin-bottom:12px}
+.cart-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}
+.cart-total{font-size:19px;font-weight:bold;margin-top:15px}
+.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.panel{padding:28px;border:1px solid #eee;border-radius:16px;box-shadow:0 8px 25px #00000008}
+.panel h3{font-size:22px;margin-bottom:10px}
+.panel p{color:var(--muted);font-size:14px;margin-bottom:20px}
+input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:8px;font-size:14px}
+.action{width:100%;padding:13px;background:var(--red);color:white;border:0;border-radius:8px;font-weight:bold;margin-top:10px;cursor:pointer}
+.result{margin-top:15px;padding:12px;background:#fff8f0;border-radius:8px;font-size:14px;overflow-wrap:anywhere}
+footer{background:#202020;color:white;padding:35px 8%;text-align:center}
+footer .logo{margin-bottom:12px}
+footer p{color:#bbb;font-size:13px;margin-top:8px}
+@media(max-width:760px){
+ header{padding:0 5%;height:68px}nav{gap:12px}nav a{font-size:12px}
+ .hero{grid-template-columns:1fr;padding:48px 6%}
+ .hero img{height:240px}.features{gap:12px;flex-wrap:wrap}
+ section{padding:48px 6%}.menu-grid{grid-template-columns:repeat(2,1fr);gap:13px}
+ .food-card img{height:135px}.food-info{padding:12px}
+ .food-info h3{font-size:16px}.food-info p{font-size:12px}
+ .account-grid{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+ nav{gap:9px}nav a{font-size:11px}.logo{font-size:20px}
+ .cart{padding:10px 12px;font-size:12px}
+ .menu-grid{grid-template-columns:1fr 1fr}
+ .food-card img{height:115px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🍅 Tomato Live</div>
+ <nav>
+  <a href="#menu">Menu</a>
+  <a href="#login">Login</a>
+  <a href="#track">Track</a>
+ </nav>
+ <button class="cart" onclick="toggleCart()">🛒 Cart <span id="count">0</span></button>
+</header>
+
+<div class="hero">
+ <div>
+  <div class="tag">FRESH • FAST • DELICIOUS</div>
+  <h1>Good food.<br><span>Good mood.</span></h1>
+  <p>Your favourite meals, made fresh and delivered with love. Discover delicious food with Tomato Live.</p>
+  <a class="primary" href="#menu">Explore Menu →</a>
+  <div class="features"><span>✓ Fresh food</span><span>✓ Easy ordering</span><span>✓ Live tracking</span></div>
+ </div>
+ <img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=1000" alt="Delicious fresh food">
+</div>
+
+<section id="menu">
+ <div class="section-head">
+  <small>OUR MENU</small>
+  <h2>Explore Our Menu</h2>
+  <p>Delicious choices for every craving.</p>
+ </div>
+ <input class="search" id="search" placeholder="🔍 Search your favourite food..." oninput="filterMenu()">
+ <div class="menu-grid" id="menuGrid">
+  <article class="food-card" data-name="cheese pizza">
+   <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700" alt="Cheese pizza">
+   <div class="food-info"><h3>Cheese Pizza</h3><p>Classic cheesy favourite.</p><div class="food-bottom"><span class="price">₹199</span><button class="add" onclick="addItem('Cheese Pizza',199)">+ Add</button></div></div>
+  </article>
+  <article class="food-card" data-name="veg burger">
+   <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" alt="Veg burger">
+   <div class="food-info"><h3>Veg Burger</h3><p>Crispy, tasty and filling.</p><div class="food-bottom"><span class="price">₹99</span><button class="add" onclick="addItem('Veg Burger',99)">+ Add</button></div></div>
+  </article>
+  <article class="food-card" data-name="noodles">
+   <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=700" alt="Noodles">
+   <div class="food-info"><h3>Noodles</h3><p>Delicious spicy noodles.</p><div class="food-bottom"><span class="price">₹149</span><button class="add" onclick="addItem('Noodles',149)">+ Add</button></div></div>
+  </article>
+  <article class="food-card" data-name="fresh salad">
+   <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700" alt="Fresh salad">
+   <div class="food-info"><h3>Fresh Salad</h3><p>Fresh and healthy choice.</p><div class="food-bottom"><span class="price">₹129</span><button class="add" onclick="addItem('Fresh Salad',129)">+ Add</button></div></div>
+  </article>
+  <article class="food-card" data-name="dosa">
+   <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=700" alt="South Indian dosa">
+   <div class="food-info"><h3>Masala Dosa</h3><p>South Indian classic.</p><div class="food-bottom"><span class="price">₹80</span><button class="add" onclick="addItem('Masala Dosa',80)">+ Add</button></div></div>
+  </article>
+  <article class="food-card" data-name="chocolate cake">
+   <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Chocolate cake">
+   <div class="food-info"><h3>Chocolate Cake</h3><p>A sweet little treat.</p><div class="food-bottom"><span class="price">₹120</span><button class="add" onclick="addItem('Chocolate Cake',120)">+ Add</button></div></div>
+  </article>
+ </div>
+ <div class="cart-panel" id="cartPanel">
+  <h3>Your Shopping Cart</h3>
+  <div id="cartItems">Your cart is empty.</div>
+  <div class="cart-total" id="cartTotal"></div>
+  <p style="margin-top:12px;color:#777;font-size:13px">Demo cart only. Online checkout is not connected yet.</p>
+ </div>
+</section>
+
+<section id="login" style="background:var(--cream)">
+ <div class="section-head"><small>WELCOME BACK</small><h2>Your Account</h2><p>Login and manage your Tomato Live experience.</p></div>
+ <div class="account-grid">
+  <div class="panel">
+   <h3>Customer Login</h3>
+   <p>Sign in to access your account.</p>
+   <form id="loginForm">
+    <input id="email" type="email" placeholder="Email address" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button class="action" type="submit">Login</button>
+   </form>
+   <div class="result" id="loginResult" style="display:none"></div>
+  </div>
+  <div class="panel" id="track">
+   <h3>Track Your Order</h3>
+   <p>Enter your order ID to check its latest status.</p>
+   <input id="orderId" placeholder="Enter your order ID">
+   <button class="action" onclick="trackOrder()">Check Order Status</button>
+   <div class="result" id="trackResult">Your order information will appear here.</div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">🍅 Tomato Live</div>
+ <p>Fresh food. Fast delivery. Live tracking.</p>
+ <p>© 2026 Tomato Live. All rights reserved.</p>
+</footer>
+
+<script>
+const API=window.location.origin;
+let token='';
+let cart=[];
+function addItem(name,price){
+ const item=cart.find(x=>x.name===name);
+ if(item)item.qty++;else cart.push({name,price,qty:1});
+ document.getElementById('count').textContent=cart.reduce((n,x)=>n+x.qty,0);
+ renderCart();
+}
+function toggleCart(){
+ const panel=document.getElementById('cartPanel');
+ panel.style.display=panel.style.display==='block'?'none':'block';
+}
+function renderCart(){
+ const box=document.getElementById('cartItems');
+ const total=cart.reduce((n,x)=>n+x.price*x.qty,0);
+ box.innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><span>${x.name} × ${x.qty}</span><b>₹${x.price*x.qty}</b></div>`).join(''):'Your cart is empty.';
+ document.getElementById('cartTotal').textContent=cart.length?'Total: ₹'+total:'';
+}
+function filterMenu(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.food-card').forEach(card=>{
+  card.style.display=card.dataset.name.includes(q)?'':'none';
+ });
+}
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const result=document.getElementById('loginResult');
+ result.style.display='block';result.textContent='Logging in...';
+ try{
+  const response=await fetch(API+'/api/auth/login',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({email:document.getElementById('email').value,password:document.getElementById('password').value})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error?.message||'Login failed');
+  token=data.token;window.tomatoToken=token;
+  result.textContent='Login successful! Welcome to Tomato Live.';
+ }catch(err){result.textContent=err.message;}
+});
+async function trackOrder(){
+ const id=document.getElementById('orderId').value.trim();
+ const result=document.getElementById('trackResult');
+ if(!id){result.textContent='Please enter your order ID.';return;}
+ result.textContent='Checking order...';
+ try{
+  const response=await fetch(API+'/api/orders/'+encodeURIComponent(id),{
+   headers:token?{Authorization:'Bearer '+token}:{}
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error?.message||'Could not find order');
+  result.textContent=JSON.stringify(data,null,2);
+ }catch(err){result.textContent=err.message;}
+}
+</script>
+</body>
+</html>
