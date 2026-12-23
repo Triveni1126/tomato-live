@@ -11,8 +11,9 @@ export async function saveLocation(riderId, { lat, lng }) {
     .geoadd(GEO, lng, lat, riderId)
     .zadd(SEEN, Date.now(), riderId)
     .exec();
-}
 
+  console.log('LOCATION SAVED:', await redis.geopos(GEO, riderId));
+}
 export async function getLocation(riderId) {
   const [position] = await redis.geopos(GEO, riderId);
   const seen = await redis.zscore(SEEN, riderId);
